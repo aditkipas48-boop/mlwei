@@ -24,6 +24,13 @@ label{display:grid;gap:4px;font-size:13px;color:#d5c8ff}
 @keyframes ayun{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
 /* Glow biru: ubah 10px (tebal) atau #2f8bff (warna) */
 #ov,#cd{filter:drop-shadow(0 0 10px #2f8bff)}
+/* Efek VICTORY (menghentak) dan DEFEAT (bergetar) */
+#pop.W,#cpop.W{box-shadow:0 0 35px 8px #2dff9a;text-shadow:0 0 14px #fff}
+#pop.L,#cpop.L{box-shadow:0 0 35px 8px #ff3355;text-shadow:0 0 14px #000}
+#pop.on.W,#cpop.on.W{animation:menang .7s ease-out}
+#pop.on.L,#cpop.on.L{animation:kalah .7s linear}
+@keyframes menang{0%{transform:scale(2.2);opacity:0}45%{transform:scale(.9);opacity:1}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes kalah{0%{transform:translateY(-60px);opacity:0}25%{transform:translateY(0);opacity:1}40%{transform:translateX(-18px)}55%{transform:translateX(15px)}70%{transform:translateX(-10px)}85%{transform:translateX(6px)}100%{transform:none}}
 </style>
 <body>
 <div id="ov" hidden><div class="rk" id="rk"></div><div id="hs"></div>
@@ -58,7 +65,7 @@ function show(){
  $('wr').textContent=(n?(S.w/n*100).toFixed(1):'0')+'%';$('tx').textContent=S.t;$('hs').innerHTML='';
  for(var i=0;i<10;i++){var e=document.createElement('i');if(h[i]){e.className=h[i]=='W'?'W':'L';e.textContent=e.className}$('hs').appendChild(e)}
 }
-function popup(){var p=$(card?'cpop':'pop'),win=S.ev=='W';p.textContent=win?'VICTORY':'DEFEAT';p.style.background=win?'#12995f':'#c92a4b';p.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){p.classList.remove('on')},3500)}
+function popup(){var p=$(card?'cpop':'pop'),win=S.ev=='W';p.textContent=win?'VICTORY':'DEFEAT';p.style.background=win?'#12995f':'#c92a4b';p.classList.remove('on','W','L');void p.offsetWidth;p.classList.add('on',win?'W':'L');clearTimeout(timer);timer=setTimeout(function(){p.classList.remove('on')},3500)}
 function send(){
  S.v=Date.now();keep('sw_'+room,JSON.stringify(S));show();$('msg').textContent='Mengirim…';
  var o=Object.assign({},S,{prev:null,h:S.h.slice(-10)});
