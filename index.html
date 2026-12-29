@@ -33,7 +33,7 @@ label{display:grid;gap:4px;font-size:13px;color:#d5c8ff}
 <label>URL overlay (tempel di Streamingin)<input id="url" readonly></label><button id="copy">Salin URL</button><button id="copy2">Salin URL kartu kecil</button><div id="msg"></div></div>
 <script>
 // GANTI dengan URL Realtime Database kamu (tanpa / di akhir)
-var DB='https://https://winlose-61421-default-rtdb.asia-southeast1.firebasedatabase.app';
+var DB='https://winlose-61421-default-rtdb.asia-southeast1.firebasedatabase.app';
 var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search),over=q.has('overlay'),card=q.has('card');
 function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function keep(k,v){try{localStorage.setItem(k,v)}catch(e){}}
