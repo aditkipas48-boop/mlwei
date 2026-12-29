@@ -1,9 +1,10 @@
 <!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Win Lose ML</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}[hidden]{display:none!important}body{font:700 16px system-ui,sans-serif;color:#fff;background:transparent}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}body{font:700 16px Poppins,system-ui,sans-serif;color:#fff;background:transparent}
 #ov{width:640px;transform-origin:0 0;padding:8px}
 .rk{font-size:30px;letter-spacing:2px;color:#e6d8ff;text-shadow:0 0 10px #8b5cff}
-#hs{display:flex;gap:6px;margin:8px 0}#hs i{flex:1;height:48px;border-radius:8px;background:#1b0d3acc;font:800 28px/48px system-ui;text-align:center}
+#hs{display:flex;gap:6px;margin:8px 0}#hs i{flex:1;height:48px;border-radius:8px;background:#1b0d3acc;font:700 28px/48px Poppins,system-ui,sans-serif;text-align:center}
 #hs .W{background:#12995f}#hs .L{background:#c92a4b}
 .bx{display:flex;align-items:center;justify-content:space-around;background:linear-gradient(100deg,#2b1160ee,#6d3bd9ee);border:3px solid #b69cff;border-radius:20px;padding:10px;text-align:center}
 small{display:block;font-size:18px;color:#d5c8ff}b{font-size:64px}.g{color:#5dffb0}.r{color:#ff7a95}
@@ -16,8 +17,13 @@ button,input,select{font:inherit;padding:14px;border-radius:12px;border:0;width:
 #W,#L{height:34vh;font-size:34px}#W{background:#12995f}#L{background:#c92a4b}
 label{display:grid;gap:4px;font-size:13px;color:#d5c8ff}
 #cd{position:relative;width:214px;height:267px;transform-origin:0 0;text-align:center;padding-top:14px;text-shadow:0 2px 4px #000}
-#cd img{display:block;margin:auto;width:128px;height:128px;filter:drop-shadow(0 0 12px #b69cff)}#crk{font-size:22px;color:#c9a6ff}#cst{font-size:30px;line-height:1.2}#cwl{font-size:18px}
+#cd img{display:block;margin:auto;width:112px;height:112px;filter:drop-shadow(0 0 12px #b69cff)}#crk{font-size:22px;color:#c9a6ff}#cst{font-size:30px;line-height:1.2}#cwl{font-size:18px}
 #cpop{position:absolute;left:6px;right:6px;top:45px;padding:22px 0;border-radius:14px;font-size:30px;letter-spacing:3px;opacity:0;transform:scale(.6);transition:.35s cubic-bezier(.2,1.6,.4,1)}#cpop.on{opacity:1;transform:none}
+/* Gerak naik-turun: ubah 3s (kecepatan) atau 6px (jarak) */
+#ov>:not(#pop),#cd>:not(#cpop){animation:ayun 3s ease-in-out infinite alternate}
+@keyframes ayun{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+/* Glow biru: ubah 10px (tebal) atau #2f8bff (warna) */
+#ov,#cd{filter:drop-shadow(0 0 10px #2f8bff)}
 </style>
 <body>
 <div id="ov" hidden><div class="rk" id="rk"></div><div id="hs"></div>
