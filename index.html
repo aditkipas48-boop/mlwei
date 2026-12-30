@@ -35,6 +35,8 @@ label{display:grid;gap:4px;font-size:13px;color:#d5c8ff}
 #cd.full{position:absolute;left:0;top:0;transition:transform 1.4s cubic-bezier(.45,0,.25,1)}
 #cd.full #cpop{top:8px}
 #cd #cst{display:block;transition:transform .35s cubic-bezier(.2,2,.4,1)}#cd #cst.naik{transform:scale(1.7)}
+/* Jedag jedug: seluruh isi kartu dibungkus #isi */
+#cd.full>#isi{animation:none;transform-origin:50% 45%}
 </style>
 <body>
 <div id="ov" hidden><div class="rk" id="rk"></div><div id="hs"></div>
@@ -86,20 +88,23 @@ function bunyi(win){
   var nada=win?[[523,0,.18],[659,.15,.18],[784,.3,.18],[1047,.45,.5],[784,1,.15],[1047,1.15,1.4],[1319,1.15,1.4],[1568,1.15,1.4]]:[[392,0,.45],[370,.45,.45],[349,.9,.45],[220,1.35,1.3]];
   nada.forEach(function(n){var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+1.4+n[1];o.type=win?'triangle':'sawtooth';o.frequency.value=n[0];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+n[2]);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+n[2])})
  }catch(e){}}
-function kembali(){jam.forEach(clearTimeout);if(lagu){lagu.onended=null;lagu.pause();lagu=null}besar=false;$('cpop').classList.remove('on');$('cst').classList.remove('naik');show();letak()}
-// Suara buatan browser, dipakai kalau tidak ada win.mp3 / lose.mp3
-function bunyi(win){
- try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
-  // desiran naik selama kartu bergerak ke atas
-  var r=ac.createOscillator(),rg=ac.createGain(),t0=ac.currentTime;r.type='sawtooth';r.frequency.setValueAtTime(win?110:440,t0);r.frequency.exponentialRampToValueAtTime(win?880:70,t0+1.4);rg.gain.setValueAtTime(.0001,t0);rg.gain.exponentialRampToValueAtTime(.09,t0+1.2);rg.gain.exponentialRampToValueAtTime(.0001,t0+1.45);r.connect(rg);rg.connect(ac.destination);r.start(t0);r.stop(t0+1.5);
-  var nada=win?[[523,0,.18],[659,.15,.18],[784,.3,.18],[1047,.45,.5],[784,1,.15],[1047,1.15,1.4],[1319,1.15,1.4],[1568,1.15,1.4]]:[[392,0,.45],[370,.45,.45],[349,.9,.45],[220,1.35,1.3]];
-  nada.forEach(function(n){var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+1.4+n[1];o.type=win?'triangle':'sawtooth';o.frequency.value=n[0];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+n[2]);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+n[2])})
- }catch(e){}}
-function kembali(){jam.forEach(clearTimeout);besar=false;$('cpop').classList.remove('on');$('cst').classList.remove('naik');show();letak()}
+// Waktu dentuman [detik, kekuatan] hasil analisis win.mp3. Kalau lagu diganti, ini harus dibuat ulang.
+var BEAT=[[0.06,0.18],[0.45,0.2],[0.89,0.41],[1.46,0.14],[1.72,0.19],[2.29,0.67],[2.64,0.15],[2.88,0.12],[3.45,0.32],[3.81,0.43],[4.37,0.16],[4.62,0.98],[5.04,0.16],[5.32,0.37],[5.69,0.39],[5.93,0.19],[6.27,0.24],[6.88,0.12],[7.22,0.39],[7.56,0.47],[8.0,0.17],[8.36,0.75],[8.84,0.51],[9.18,0.15],[9.66,0.17],[10.01,0.17],[10.36,0.13],[10.92,0.51],[11.3,0.38],[11.56,0.14],[11.94,0.21],[12.23,0.19],[12.52,0.17],[12.83,0.4],[13.17,0.51],[13.42,0.16],[13.66,0.22],[13.98,0.57],[14.69,0.49],[15.03,0.32],[15.85,0.57],[16.3,0.24],[16.54,1.0],[17.02,0.17],[17.24,0.87],[17.48,0.45],[17.72,0.4],[18.05,0.15],[18.3,0.13],[18.61,0.18],[18.9,0.25],[19.14,0.19],[19.47,0.16],[19.7,0.15],[20.17,0.14],[20.43,0.15],[20.65,0.37],[20.9,0.17],[21.23,0.13],[21.46,0.51],[21.84,0.14],[22.18,0.32],[22.52,0.46],[23.32,0.65],[23.65,0.13],[24.03,0.38],[24.39,0.45],[24.81,0.12],[25.19,0.61],[25.91,0.49]],rafB=0;
+if(full){var isi=document.createElement('div');isi.id='isi';while($('cd').firstChild)isi.appendChild($('cd').firstChild);$('cd').appendChild(isi)}
+function diam(){cancelAnimationFrame(rafB);if(!full)return;$('isi').style.transform=$('isi').style.filter=$('logo').style.transform=''}
+function jedug(a){
+ var t=a.currentTime,i=-1;while(i+1<BEAT.length&&BEAT[i+1][0]<=t)i++;
+ if(i>=0&&!a.paused){
+  var puncak=t>16.3&&t<18.2,e=Math.exp(-(t-BEAT[i][0])*9)*(.55+.45*BEAT[i][1])*(puncak?1.5:1),arah=i%2?1:-1;
+  $('isi').style.transform='translate('+(puncak?(Math.random()-.5)*10*e:0)+'px,'+(-8*e)+'px) rotate('+(arah*6*e)+'deg) scale('+(1+.16*e)+')';
+  $('logo').style.transform='scale('+(1+.28*e)+')';
+  $('isi').style.filter='brightness('+(1+.45*e)+') drop-shadow(0 0 '+(6+28*e)+'px '+(i%2?'#ffd84a':'#2dff9a')+')'}
+ rafB=requestAnimationFrame(function(){jedug(a)})}
+function kembali(){diam();jam.forEach(clearTimeout);if(lagu){lagu.onended=null;lagu.pause();lagu=null}besar=false;$('cpop').classList.remove('on');$('cst').classList.remove('naik');show();letak()}
 // Lagu dimuat dari awal supaya langsung bunyi (win.mp3 & lose.mp3 sejajar index.html)
 var SFX={};if(full){SFX.W=new Audio('win.mp3');SFX.L=new Audio('lose.mp3');SFX.W.preload=SFX.L.preload='auto'}
 function hype(lama){
- jam.forEach(clearTimeout);if(lagu){lagu.onended=null;lagu.pause()}
+ jam.forEach(clearTimeout);diam();if(lagu){lagu.onended=null;lagu.pause()}
  var win=S.ev=='W',naik=win?1400:600,mulai=Date.now();
  // &maks=10 membatasi lama animasi menang (detik)
  var maks=+(q.get('maks')||40)*1000;
@@ -114,7 +119,7 @@ function hype(lama){
  var a=lagu=SFX[win?'W':'L'];a.onended=selesai;
  var pakaiBuatan=function(){if(lagu!==a)return;lagu=null;bunyi(win);jam.push(setTimeout(kembali,4600))};
  try{a.currentTime=0}catch(e){}
- a.play().catch(pakaiBuatan)}
+ a.play().then(function(){if(win&&lagu===a){cancelAnimationFrame(rafB);jedug(a)}}).catch(pakaiBuatan)}
 function send(){
  S.v=Date.now();keep('sw_'+room,JSON.stringify(S));show();$('msg').textContent='Mengirim…';
  var o=Object.assign({},S,{prev:null,h:S.h.slice(-10)});
